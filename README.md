@@ -10,9 +10,9 @@
 
 电脑用 WASD 移动、方向键射击。手机横屏，左手移动，右手用十字键选射击方向。中途退出后，可以在同一设备的同一浏览器或安卓应用里点「继续游戏」接着玩。[完整操作与本地运行](#运行与操作)
 
-## 给五个奶蛙项目点 Star
+## 给四个奶蛙项目点 Star
 
-如果这款奶蛙游戏让你笑了一下，去 GitHub 给五个项目各点一颗 Star：[素材仓库](https://github.com/Nailong-Studio/NaiWa-Wallpaper)、[艺术圣殿](https://github.com/Nailong-Studio/NaiLoong-Universe)、[新标签页扩展](https://github.com/Nailong-Studio/NaiWa-NewTab)、[像素游戏](https://github.com/Nailong-Studio/naiwa)、[像素表情技能](https://github.com/Nailong-Studio/naiwa-pixel-stickers)。
+如果这款奶蛙游戏让你笑了一下，去 GitHub 给四个项目各点一颗 Star：[奶蛙宇宙](https://github.com/NaiwaStudio/NaiWa-Verse)、[奶蛙壁纸](https://github.com/NaiwaStudio/NaiWa-Wallpaper)、[像素游戏](https://github.com/NaiwaStudio/naiwa)、[像素表情技能](https://github.com/NaiwaStudio/naiwa-pixel-stickers)。
 
 Star 是公开的收藏，不用打赏，也不用注册新账号。
 
