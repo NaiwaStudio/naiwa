@@ -1,3 +1,30 @@
-import http from 'node:http';import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
-const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'dist');
-http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new URL(req.url,'http://localhost').pathname)}catch{res.writeHead(400).end();return}const file=path.resolve(root,'.'+(p==='/'?'/index.html':p));if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return}fs.readFile(file,(e,data)=>{if(e){res.writeHead(404).end('Not found');return}res.writeHead(200,{'Content-Type':{'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webmanifest':'application/manifest+json; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.mp3':'audio/mpeg','.svg':'image/svg+xml'}[path.extname(file)]||'application/octet-stream','Cache-Control':'no-cache'});res.end(data)})}).listen(4173,'127.0.0.1',()=>console.log('Local: http://127.0.0.1:4173'));
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import express from 'express';
+
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist');
+
+// Express 的 express.static 负责静态文件服务的全部细节：MIME、HEAD、ETag、
+// 条件请求、Range（音频拖动进度必须的 206 响应）以及目录穿越防护。
+export const app = express();
+app.disable('x-powered-by');
+app.use(express.static(root, {
+  setHeaders(res) {
+    res.setHeader('Cache-Control', 'no-cache');
+  }
+}));
+app.use((req, res) => {
+  res.status(404).type('text/plain').send('Not found');
+});
+
+export function startServer(port = 4173, host = '127.0.0.1') {
+  return new Promise((resolve, reject) => {
+    const server = app.listen(port, host, () => resolve(server));
+    server.once('error', reject);
+  });
+}
+
+if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
+  const port = Number(process.env.PORT) || 4173;
+  startServer(port).then(() => console.log(`Local: http://127.0.0.1:${port}`));
+}

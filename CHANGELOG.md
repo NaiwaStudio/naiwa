@@ -1,5 +1,11 @@
 # 变更日志 · 奶蛙的结合
 
+## 1.3.13（2026-12-31）· 全量审计：Express 静态服务替换手写服务器
+
+- `server.mjs` 从手写 `node:http` 静态服务迁移到 **Express 5.3.0**（`express.static`）：补齐 HTTP Range（206，音频拖动不再依赖一次性整文件下载）、HEAD、ETag / 条件请求、完整 MIME 与目录穿越防护；保留 `Cache-Control: no-cache`、127.0.0.1:4173 与 `PORT` 覆盖，并导出 `app` / `startServer()` 供测试。
+- 新增 `package-lock.json` 与 `.gitignore`（`node_modules/`）；CI 升级到 `actions/checkout@v7`、`actions/setup-node@v7`，改为 `npm ci` 后跑语法检查与测试。
+- 新增 `test/server.test.mjs`：覆盖首页 / ES 模块 MIME、音频 Range 206、HEAD、404 与路径穿越防护。
+
 ## 1.3.12（2026-12-31）· 分层主循环 + 画质档位 + 性能面板
 
 - 新增 `dist/frame-loop.js`：`createFrameLoop()` 固定四层 `input → update → render → monitor`，逐层计时并汇总 `fps / dt / frame / quality / stageMs`；`pickInitialQuality()` 按 CPU 核数 / 内存 / 省流量 / 触屏窄屏选初始档；自动档连续 2 秒 <45 FPS 降一档、连续 5 秒 >56 FPS 升一档，带滞回；`setQuality('auto'|'high'|'balanced'|'lite')` 支持手动锁定；`resetClock()` 在继续、读档、沙盒开始、图鉴关闭时清时间戳防 dt 跳变。
