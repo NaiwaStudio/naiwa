@@ -3,7 +3,7 @@
 ## 1.3.13（2026-12-31）· 全量审计：Express 静态服务替换手写服务器
 
 - `server.mjs` 从手写 `node:http` 静态服务迁移到 **Express 5.3.0**（`express.static`）：补齐 HTTP Range（206，音频拖动不再依赖一次性整文件下载）、HEAD、ETag / 条件请求、完整 MIME 与目录穿越防护；保留 `Cache-Control: no-cache`、127.0.0.1:4173 与 `PORT` 覆盖，并导出 `app` / `startServer()` 供测试。
-- 新增 `package-lock.json` 与 `.gitignore`（`node_modules/`）；CI 升级到 `actions/checkout@v7`、`actions/setup-node@v7`，改为 `npm ci` 后跑语法检查与测试。
+- 新增 `package-lock.json` 与 `.gitignore`（`node_modules/`）；CI 升级到 `actions/checkout@v7`、`actions/setup-node@v7`，改为 `npm ci` 后跑语法检查与测试；Dependabot 新增 npm（每周，minor/patch 分组）监控 Express 及其传递依赖。
 - 新增 `test/server.test.mjs`：覆盖首页 / ES 模块 MIME、音频 Range 206、HEAD、404 与路径穿越防护。
 
 ## 1.3.12（2026-12-31）· 分层主循环 + 画质档位 + 性能面板
