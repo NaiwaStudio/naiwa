@@ -17,7 +17,7 @@ export const SANDBOX_ROOMS=[['boss','Boss 房'],['shop','补给商店'],['treasu
 const GENERIC={runner:'抢奶跑腿怪',brute:'圆肚怪',hopper:'飞扑怪',shooter:'远程怪'};
 const MAX_SPAWNED=24,DUMMY_HP=999999,BASE_STATS={speed:220,damage:1,rate:.28,maxHp:6};
 
-export function createSandboxState(){return {active:false,god:false,oneHit:false,hitboxes:false,info:false,speed:1,tab:'scene',falls:0}}
+export function createSandboxState(){return {active:false,god:false,oneHit:false,hitboxes:false,info:false,speed:1,quality:'auto',tab:'scene',falls:0}}
 export function enemyName(type){return CHAPTER_MOBS[type]?.name||THEMED_ENEMIES[type]||GENERIC[type]||type}
 // The enemies a chapter's rooms really use, in the order the encounter tables list them.
 export function chapterEnemies(floor){return [...new Set(ENCOUNTERS[floor-1].flat())].map(type=>({type,name:enemyName(type)}))}
@@ -197,6 +197,8 @@ function frogTab(g,state){
 }
 function devTab(g,state){
  return `<h3>调试显示</h3><div class="sandbox-toggles">${toggle('hitboxes','碰撞范围',state.hitboxes,'角色、子弹和障碍的判定')}${toggle('info','调试信息',state.info,'帧率、数量、房间与种子')}</div>
+<h3>画质档位</h3><div class="sandbox-row">${[['auto','自动'],['high','高画质'],['balanced','均衡'],['lite','省电']].map(([v,label])=>`<button data-sandbox="quality" data-value="${v}" aria-pressed="${(state.quality||'auto')===v}">${label}</button>`).join('')}</div>
+<p class="sandbox-note">自动档在帧率持续低于 45 时降档、稳定高于 56 时升档；只改渲染分辨率与粒子抽样，不改玩法。按 F3 可随时开关性能面板。</p>
 <h3>游戏速度</h3><div class="sandbox-row sandbox-speed">${[.5,1,2].map(v=>`<button data-sandbox="speed" data-value="${v}" aria-pressed="${state.speed===v}">${v===.5?'慢动作 ×0.5':v===1?'正常 ×1':'加速 ×2'}</button>`).join('')}</div>
 <p class="sandbox-note">房间 #${g.roomId} · ${esc(g.room.type)}${g.room.layoutName?' · '+esc(g.room.layoutName):''} · 种子 ${g.seedLabel}</p>`;
 }
@@ -222,12 +224,13 @@ export function runSandboxAction(g,state,action,value){
   case 'resource':return {done:sandboxResource(g,value)};
   case 'toggle':if(!['god','oneHit','hitboxes','info'].includes(value))return {done:false};state[value]=!state[value];return {done:true};
   case 'speed':{const v=Number(value);if(![.5,1,2].includes(v))return {done:false};state.speed=v;return {done:true}}
+  case 'quality':if(!['auto','high','balanced','lite'].includes(value))return {done:false};state.quality=value;return {done:true};
  }
  return {done:false};
 }
 
 // Debug overlay, drawn in room coordinates on top of the frame.
-export function drawSandboxOverlay(ctx,g,state,fps){
+export function drawSandboxOverlay(ctx,g,state,fps,perf=null){
  const live=(g.room.enemies||[]).filter(e=>!e.dead);ctx.save();
  for(const e of live)if(e.dummy){
   ctx.fillStyle='#fff3d1';ctx.strokeStyle='#1d2b26';ctx.lineWidth=4;ctx.font='bold 15px system-ui';ctx.textAlign='center';
@@ -244,8 +247,12 @@ export function drawSandboxOverlay(ctx,g,state,fps){
   ctx.fillStyle='#fff3d1';ctx.font='bold 12px system-ui';ctx.textAlign='center';for(const e of live)if(!e.dummy)ctx.fillText(`${Math.max(0,e.hp).toFixed(1)}/${e.maxHp}`,e.x,e.y+e.r+14);
  }
  if(state.info){
-  const lines=[`${Math.round(fps)} FPS · 速度 ×${state.speed}`,`敌人 ${live.length} · 敌弹 ${g.enemyBullets.length} · 笑声 ${g.bullets.length} · 特效 ${g.effects.length}`,`第 ${g.floor} 章 · 房间 #${g.roomId} ${g.room.type}${g.room.layoutName?' · '+g.room.layoutName:''}`,`种子 ${g.seedLabel} · 倒下 ${state.falls} 次`];
-  ctx.fillStyle='#0c1413c4';ctx.fillRect(56,56,350,18*lines.length+12);
+  const lines=[`${Math.round(perf?.fps??fps)} FPS · 速度 ×${state.speed}`,`敌人 ${live.length} · 敌弹 ${g.enemyBullets.length} · 笑声 ${g.bullets.length} · 特效 ${g.effects.length}`,`第 ${g.floor} 章 · 房间 #${g.roomId} ${g.room.type}${g.room.layoutName?' · '+g.room.layoutName:''}`,`种子 ${g.seedLabel} · 倒下 ${state.falls} 次`];
+  if(perf){
+   const ms=v=>Number.isFinite(v)?v.toFixed(1):'0.0',q=perf.quality||{},mode=(state.quality&&state.quality!=='auto')?'手动':(perf.autoQuality===false?'手动':'自动');
+   lines.push(`画质 ${q.label||'高画质'} · ${mode} · 输入/逻辑/渲染/监控 ${ms(perf.stageMs?.input)}/${ms(perf.stageMs?.update)}/${ms(perf.stageMs?.render)}/${ms(perf.stageMs?.monitor)} ms`);
+  }
+  ctx.fillStyle='#0c1413c4';ctx.fillRect(56,56,430,18*lines.length+12);
   ctx.fillStyle='#d9f2c4';ctx.font='bold 13px ui-monospace,monospace';ctx.textAlign='left';ctx.textBaseline='alphabetic';
   lines.forEach((t,i)=>ctx.fillText(t,66,76+i*18));
  }

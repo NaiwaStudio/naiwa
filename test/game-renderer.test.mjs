@@ -34,6 +34,18 @@ test('drawing uses logical coordinates, without reallocating the canvas every fr
  r.dispose();assert.equal(f.disconnected(),true);assert.equal(f.events.size,0);assert.equal(f.viewportEvents.size,0);
 });
 
+test('quality tiers cap the drawing buffer through maxScale and setMaxScale',()=>{
+ assert.deepEqual(gameRenderSize(960,600,2,1),{width:960,height:600,scale:1});
+ assert.deepEqual(gameRenderSize(960,600,2,1.5),{width:1440,height:900,scale:1.5});
+ assert.deepEqual(gameRenderSize(480,300,3,1),{width:960,height:600,scale:1});
+ const f=fixture(),r=createGameRenderer(f.canvas,f.view,{maxScale:1.5});r.beginFrame();
+ assert.equal(f.canvas.width,1440);assert.equal(f.canvas.height,900);assert.equal(f.writes(),2);
+ r.setMaxScale(1);r.beginFrame();assert.equal(f.canvas.width,960);assert.equal(f.canvas.height,600);assert.equal(f.writes(),4);
+ for(let i=0;i<30;i++)r.beginFrame();assert.equal(f.writes(),4);
+ r.setMaxScale(2);r.beginFrame();assert.equal(f.canvas.width,1440);assert.equal(f.writes(),6);
+ r.dispose();
+});
+
 test('older WebViews resize through window and viewport events without ResizeObserver',()=>{
  const f=fixture(false),r=createGameRenderer(f.canvas,f.view);r.beginFrame();
  f.canvas.clientWidth=640;f.canvas.clientHeight=400;f.events.get('resize')();r.beginFrame();assert.equal(f.canvas.width,1920);
