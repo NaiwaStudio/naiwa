@@ -25,6 +25,14 @@ test('serves the game shell and ES modules with the right MIME type', async () =
   assert.match(js.headers.get('content-type'), /^(text|application)\/javascript/);
 });
 
+test('compresses text responses when the client accepts gzip', async () => {
+  const res = await fetch(`${base}/campaign.js`, { headers: { 'Accept-Encoding': 'gzip' } });
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-encoding') || '', /^(gzip|br|deflate)$/);
+  assert.equal(res.headers.get('vary'), 'Accept-Encoding');
+  assert.ok((await res.text()).includes('export'));
+});
+
 test('supports byte ranges for audio seeking', async () => {
   const res = await fetch(`${base}/assets/bull-call.mp3`, { headers: { Range: 'bytes=0-99' } });
   assert.equal(res.status, 206);

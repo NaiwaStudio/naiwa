@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import express from 'express';
+import compression from 'compression';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist');
 
@@ -8,6 +9,8 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist');
 // 条件请求、Range（音频拖动进度必须的 206 响应）以及目录穿越防护。
 export const app = express();
 app.disable('x-powered-by');
+// compression：对 HTML / JS / JSON 等做 gzip / br 协商压缩，移动网络下本地预览也更接近线上。
+app.use(compression());
 app.use(express.static(root, {
   setHeaders(res) {
     res.setHeader('Cache-Control', 'no-cache');
