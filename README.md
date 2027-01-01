@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://naiwastudio.github.io/naiwa/"><img src="https://img.shields.io/badge/PLAY-naiwastudio.github.io%2Fnaiwa-f6c544?style=for-the-badge&logo=githubpages&logoColor=111111" alt="Play in browser"></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.3.14-2f6b5b?style=for-the-badge" alt="Version 1.3.14"></a>
-  <a href="#verify"><img src="https://img.shields.io/badge/tests-525%20passing-8fe28a?style=for-the-badge" alt="525 tests passing"></a>
+  <a href="https://github.com/NaiwaStudio/naiwa/actions"><img src="https://img.shields.io/badge/tests-525%20passing-8fe28a?style=for-the-badge" alt="525 tests passing"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-3b82f6?style=for-the-badge" alt="GPL-3.0-only"></a>
 </p>
 
