@@ -1,146 +1,79 @@
-# 奶蛙的结合
+<p align="center">
+  <img src="readme/banner.webp" alt="The Binding of Naiwa — 奶蛙的结合" width="100%">
+</p>
 
-牛来和美鼠把奶豆关进了牢笼。你扮演奶蛙，从奶瓶街出发，靠大笑攻向四方，用蛙跳穿过弹幕，闯过五章地牢把孩子救回家。
+<p align="center">
+  <a href="https://naiwastudio.github.io/naiwa/"><img src="https://img.shields.io/badge/PLAY-naiwastudio.github.io%2Fnaiwa-f6c544?style=for-the-badge&logo=githubpages&logoColor=111111" alt="Play in browser"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.3.13-2f6b5b?style=for-the-badge" alt="Version 1.3.13"></a>
+  <a href="#verify"><img src="https://img.shields.io/badge/tests-525%20passing-8fe28a?style=for-the-badge" alt="525 tests passing"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-3b82f6?style=for-the-badge" alt="GPL-3.0-only"></a>
+</p>
 
-**[浏览器直接玩](https://game.zhihui.ink/naiwa/) · [下载已上线安卓原版 1.3.9（APK）](https://game.zhihui.ink/naiwa/downloads/naiwa-1.3.9.apk)**
+<p align="center">
+  <b>English</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a>
+</p>
 
-![游戏封面，奶蛙朝关着奶豆的牢笼伸出手，牛来和美鼠守在旁边](dist/assets/cover-rescue-v2.webp)
+<p align="center">
+  <img src="readme/demo.gif" alt="The Binding of Naiwa — cover animation and starting a run in the browser" width="88%">
+</p>
 
-遇见可疑的墙，可以让奶鼠带路，再用炸弹找出隐藏房。被怪围住时，蓄满的大爆笑能推开敌人和子弹。每局捡到的道具、带上的奶伴，都能换一种打法。
+## A very strange little adventure.
 
-电脑用 WASD 移动、方向键射击。手机横屏，左手移动，右手用十字键选射击方向。中途退出后，可以在同一设备的同一浏览器或安卓应用里点「继续游戏」接着玩。[完整操作与本地运行](#运行与操作)
+Niu Lai and Mei Shu have locked little Nai Dou in a cage. You are **Naiwa** — start at Milk Bottle Street, fire laughter in four directions, frog-jump through bullet patterns, and fight through **five chapters of a procedurally arranged dungeon** to bring the kid home.
 
-## 给四个奶蛙项目点 Star
+A fan-made pixel roguelike inspired by *The Binding of Isaac*, built with plain HTML / CSS / JavaScript + Canvas. No install, no build step, no original assets from the inspiration.
 
-如果这款奶蛙游戏让你笑了一下，去 GitHub 给四个项目各点一颗 Star：[奶蛙宇宙](https://github.com/NaiwaStudio/NaiWa-Verse)、[奶蛙壁纸](https://github.com/NaiwaStudio/NaiWa-Wallpaper)、[像素游戏](https://github.com/NaiwaStudio/naiwa)、[像素表情技能](https://github.com/NaiwaStudio/naiwa-pixel-stickers)。
+<p align="center">
+  <a href="https://naiwastudio.github.io/naiwa/"><b>🎮 Play now in your browser →</b></a><br>
+  <sub>Desktop keyboard & mouse, or landscape phone with dual virtual sticks. Auto-saves locally — choose “Continue” next time.</sub>
+</p>
 
-Star 是公开的收藏，不用打赏，也不用注册新账号。
+| Cover | Gameplay |
+| --- | --- |
+| ![Cover art: Naiwa reaches for Naidou's cage while Niu Lai and Mei Shu guard it](readme/cover.webp) | ![First floor starter room with map, live stats and item bag](readme/gameplay.webp) |
 
-## 开源许可
+## Why it is fun
 
-kol-mm 和贡献者对其有权授权的原创游戏程序采用 GNU 通用公共许可证第 3 版（`GPL-3.0-only`），涵盖网页游戏代码、安卓外壳、构建脚本及自动化测试。你可以运行、修改和商业分发这些程序。向他人分发修改版时，应保留适用的版权和许可证声明，让接收者能够依 GPLv3 取得对应源码。完整条款见 [LICENSE](LICENSE)。
+- **5 chapters, 5 bosses** — Milk Bottle Street, Laughterless Theatre, Companion Transit, Fake Naidou Factory and The Last Cage, each with its own enemies, hazards and boss mechanics; Niu Lai and Mei Shu can fight together in the finale.
+- **27 items + stacks** — piercing, splitting, poison laugh, double shot, bounce, plus 5 companions (milk mouse, dog, egg, turtle, rabbit) and costume wardrobe unlocks.
+- **Laugh or jump** — instant **Q Big Laugh** clears space and pushes bullets away; **Space frog-jump** gives 0.23 s of i-frames + 0.12 s recovery; charge it by dealing damage.
+- **Built for every device** — three quality tiers with automatic up/down switching, `F3` layered performance HUD, keyboard / mouse / touch controls, local save & continue.
+- **Verified** — **525 automated tests** cover combat, rooms, pathfinding, chapters, bosses, items, saves, server and rendering quality tiers.
 
-角色形象、时装图、图标、动画、截图、语音、音乐及商标各有其权利来源，本项目的程序许可不授予这些素材的使用权。复用素材时请查看单项授权及来源。仓库中可查阅[游戏素材来源](dist/credits.html)。
+## Controls
 
-安卓原版通过系统 WebView 运行同一份游戏。复现构建所用的源文件和命令见[安卓构建说明](android/README.md)。
-
-## 最新源码 1.3.12（2026-12-31）
-
-- **分层主循环**：主循环拆为 `input`（读键鼠 / 触屏输入）→ `update`（玩法逻辑与物理）→ `render`（绘制）→ `monitor`（沙盒调试层、救援界面、存档、图鉴统计）四层，每层单独计时；暂停 / 恢复 / 读档 / 图鉴关闭时重置帧时钟，避免长时间暂停后 dt 跳变。
-- **三档画质 + 自动升降档**：新增 `dist/frame-loop.js`，按设备给出初始档位（弱设备 / 省流量为「省电」，触屏 / 窄屏为「均衡」，桌面默认「高画质」）；帧率持续 2 秒低于 45 自动降一档，持续 5 秒高于 56 自动升一档（带回滞）；画质只改渲染分辨率上限（2 / 1.5 / 1 倍）与粒子抽样步长，不改碰撞、伤害、弹速与存档。沙盒工具箱「开发者」页可手动锁定档位或恢复自动。
-- **性能面板**：按 `F3` 随时开关右上角性能面板（帧率、画质档、四层耗时）；沙盒「调试信息」同步显示画质与分层耗时，原调试数据保留。
-- **浏览器核验**：本地无头浏览器启动游戏与沙盒，确认性能面板、开发者页画质切换（自动 / 省电 / 恢复自动）与 `window.naiwaPerfStats()` 数据；`node --test test/*.test.mjs` 520 项全部通过（含新增 `frame-loop.test.mjs` 与渲染器 `maxScale` 档位测试）。
-- 完整历史版本见 [CHANGELOG.md](CHANGELOG.md)。当前正式网页和公开 APK 下载入口仍为较早版本，勿把正式站当作 1.3.12。
-
-## 运行与操作
-
-网页版用 HTML、CSS、JavaScript 和 Canvas 实现，可直接运行，无需构建。本作是受《以撒的结合》启发的非官方同人，未使用该作的原始资源。
-
-`node server.mjs`，打开 http://127.0.0.1:4173 。WASD 移动，方向键或鼠标四向射击（上、下、左、右），空格奶跳，M 打开/关闭地图，P / Esc 暂停，E 互动，B 炸弹，Q 大爆笑。
-
-奶跳移动 0.23 秒并免疫伤害，结束后再保留 0.12 秒无敌时间。Q 即时大爆笑，对半径 160 内敌人造成 4 点伤害，并推开附近敌人与弹幕（不删除弹幕）。初始空充能，按实际扣除的敌人生命累计，45 点伤害充满，笑声电池降为 30 点；过量伤害不计，大爆笑本体和敌人自爆不回充。取消 Shift 蓄笑及原地蓄力。奶兔改为大爆笑追加 2 点伤害。手机提供摇杆和动作按钮。
-
-## 剧情与章节
-
-奶蛙与妻子豆包的孩子奶豆被牛来、美鼠抓走，奶蛙用大笑闯过五章救子。每层通常 15–17 个房间，含商店、道具房、挑战房及关末。支持本机自动存档和封面“继续游戏”，可恢复未完成的局；浏览器与安卓包不共享存档。
-
-| 章节 | 地形与敌人 | 关末机制 |
+| Action | Desktop | Phone (landscape) |
 | --- | --- | --- |
-| 奶瓶街 | 奶瓶货巷、溢奶排水沟、奶迹；漏奶怪、投瓶哨兵 | 移动留奶迹；两次普通投瓶后一次强化三连投；预警 0.85 秒后长距离冲刺，冷却 6.5 秒 |
-| 禁笑剧场 | 共振舞台、侧幕回廊、周期共振地板；尖啸音箱、节拍怪 | 环形音波、扇形连发、低音震荡；半血后高空跳砸，落地范围伤害并发射 22 发弹幕 |
-| 奶伴运输站 | 交叉输送线、分拣装卸口、传送带；搬运怪、站桩炮台 | 双手封左右、保留上下逃生空间并定向连射；双手砸地；偶尔环形弹幕；炸弹击退双手 3 秒 |
-| 假奶豆工厂 | 拼装压机线、次品回收池、压机；拼缝娃娃、拼装炮台 | 怪物炮弹落地造成范围伤害并留下怪物；半血可连投两枚，最多 5 只召唤物 |
-| 最后的牢笼 | 牢笼隔间、守卫交叉口、电网；牢笼哨兵、追捕守卫 | 牛来、美鼠双 Boss，冲刺与陷阱配合，存活者暴走 |
+| Move | `W` `A` `S` `D` | Left virtual stick |
+| Shoot (4-way) | Arrow keys or hold mouse | Right D-pad stick |
+| Frog jump | `Space` | 「蛙跳」button |
+| Big laugh | `Q` | 「大爆笑」button |
+| Bomb / Interact / Map / Pause | `B` / `E` / `M` / `P` or `Esc` | On-screen action buttons |
 
-Boss 血量依次为 100 / 150 / 180 / 250，最终牛来 240、美鼠 210。投瓶、音箱与双手技能恢复更快，半血加强攻势；拼装奶偶固定轮换投怪、缝针连射、十字缝线，不依赖小怪存活数量；召唤上限 5 只，空中怪物炮弹也计入。缝针预警 0.7 秒后按锁定方向连射 3 轮，半血后 4 轮；十字缝线预警 0.95 秒后伤害持续 0.3 秒，半血后重新瞄准再出一轮，四个象限均可躲避。最终双 Boss 交错起手。牛来轮换两连撞、跺地震荡、三轮牛角扇射；美鼠轮换三连夹击、旋转十字弹、三轮扇射。首次合击约 11 秒后、后续合击结束 12 秒后，等当前技能结束再发动弹墙与冲撞；弹墙留下宽 240 的通道，冲撞有独立红线预警。半血或单体存活时，牛来三连撞、双震荡，美鼠增加夹击点和十字弹轮数，双方扇射增加到四轮；单体存活进入暴走但不回血。Q 爆笑能打断牛来冲撞；Boss 不受奶迹减速。伤害仍为每次 1 点，预警、逃生缝隙和炸退双手保留。
+Full mechanics, enemies, boss patterns, items and shop math: **[docs/GUIDE.md](docs/GUIDE.md)** (Chinese).
 
-另有四角货架、中央断池、错位窄道、十字交火、断池窄桥、双层掩体、封箱近道、断续河岸 8 套通用布局，共 28 套。每层优先包含四套本章专属布局。高速红怪仅在部分敌群出现，每房最多 1 只。盾牌怪改为没有减伤的圆肚怪；站桩炮台基础射击间隔 0.85 秒，比普通远程怪更积极。
+## Run locally
 
-## 地形与寻路
+```bash
+npm ci
+npm start            # node server.mjs → http://127.0.0.1:4173
+npm test             # 525 tests (battle, rooms, bosses, saves, server, …)
+```
 
-货箱挡人挡弹，承受 3 点声波伤害后碎裂；石堆只能炸开；固定柱不可破坏；坑洞阻挡步行，窄坑可用蛙跳越过，落点必须容得下身体；音波和飞扑怪可越过。破坏状态随房间保留。普通通路不强制消耗炸弹，奖励放在可达且避开伤害地形的空地。
+- **Static server**: Express 5 with Range / HEAD / ETag / gzip·br compression and path-traversal protection (`server.mjs`).
+- **Android wrapper**: WebView shell source and build steps in [android/README.md](android/README.md).
+- **History**: [CHANGELOG.md](CHANGELOG.md) · **Asset credits**: [dist/credits.html](dist/credits.html)
 
-地面怪保存路线，在玩家换位或障碍破坏后重新规划；转向检查身体尺寸和直线通路，减少墙角斜切与逐格转向。传送带推动地面角色，压机也会砸伤敌人。
+## More from Naiwa Studio
 
-## 道具与资源
+| Project | What it is |
+| --- | --- |
+| **[NaiWa-Verse](https://github.com/NaiwaStudio/NaiWa-Verse)** | 2,253-asset Naiwa star atlas, origin chronicle and provenance ledger. |
+| **[NaiWa-Wallpaper](https://github.com/NaiwaStudio/NaiWa-Wallpaper)** | Windows / Linux desktop client + Chrome / Edge new-tab extension with 135 wallpapers. |
+| **[naiwa-pixel-stickers](https://github.com/NaiwaStudio/naiwa-pixel-stickers)** | Codex Skill for making animated WeChat pixel stickers of the Naiwa family. |
 
-27 种可获得道具。追踪、分裂、毒笑、双发、穿透、反弹可叠加；奶鼠、奶狗、奶蛋、奶龟、奶兔提供不同跟班效果。新增豆包雨靴（免疫奶迹伤害与减速）、奶迹滤芯（在奶迹上增伤 30%）、打翻奶杯（主动爆笑留友方奶迹）、奶泡发声器（命中有 20% 概率留友方奶迹）。敌方奶迹持续一段时间后消失，友方奶迹伤害敌人。
+If the game makes you laugh, drop a ⭐ on the repos — no donation, no new account.
 
-- 普通清房：40% 无掉落、35% 金币（1–2）、10% 钥匙、8% 炸弹、7% 血心，一次最多一种。手里和本层地面都无钥匙时，连续第三间普通房用钥匙替代随机奖励。
-- 货箱：射击或炸弹破坏后有 15% 概率掉一份补给；种类为金币 50%、钥匙 20%、炸弹 15%、血心 15%，数量为 1。
-- 藏宝石：每层一块蓝纹石，炸开必得 3 金币（50%）、1 钥匙（25%）或 1 炸弹（25%）。炸普通石堆每次有 15% 概率附带 1 金币。
-- 挑战房：宝箱或三选一道具；宝箱花 1 把钥匙打开。
-- 商店：道具 10 金币（优惠券 7）；3 金币购买 1 钥匙、1 炸弹或恢复 2 点生命，满血禁止浪费金币买补血包。
-- 道具房、关末保留道具奖励。战斗伤害充能、清房便当生效。破坏物与清房奖励均不能靠重返房间刷取。
+## Licence
 
-## 检查
-
-`node --test test/*.test.mjs`：战斗、属性、房间连通性、动态寻路、资源交易、障碍破坏、章节地形和怪物、Boss 招式、奶迹道具、即时大爆笑、奶跳及五章通关。
-
-## 新增章节怪与机关
-
-每章新增两种独立机制怪，普通房按章随机为 6–8 / 7–9 / 8–10 / 9–11 / 10–12 只，挑战房在对应随机数量上再加 1 只；新怪按章混编。
-
-| 章 | 新怪 | 新机关房 |
-| --- | --- | --- |
-| 1 | 胀奶团死亡后预警 0.7 秒溅奶；滑奶仔踩奶后移速 90→175 | 泄奶阀间、奶池泄流口；打破奶阀清除附近敌方奶迹并留友方奶迹 |
-| 2 | 回声铃预警后三连锁向射击；催拍指挥使范围内同伴加速 30%，持续 2 秒 | 三拍共振廊、双声道舞台；共振器 4 血，攻击或炸弹可停机 4 秒 |
-| 3 | 投包裹工标记范围落点；暴走叉车锁定方向预警 0.75 秒后冲锋，无法穿墙 | 换向分拣带、纵横转运口；横纵传送带每 4 秒反向，箭头显示实际推力 |
-| 4 | 缝补工可被打断的定点治疗；发条废偶近身预警自爆，提前击杀可阻止 | 造偶投料线、废偶返修间；6 血造怪口，每口最多生产 3 只碎布怪，房内活怪上限 8；交错压机可伤敌 |
-| 5 | 封路狱卒预警后放短暂电网；探照眼每轮改变十字射击角度 | 双路供电牢房、巡灯断电廊；4 血供电柱控制对应电网，打停 4 秒，连线显示对应关系 |
-
-远程新怪被击杀会中断未完成攻击，清房会清掉残留危险区；机器破坏状态在本层保留。所有机关均有名称、生命条或倒计时提示。
-
-## 资源路线
-
-每层增加可选的钥匙补给库与封墙藏室，优先生成主线旁的新支路；若位置不足，只使用移除后仍保持主线连通的房间。生成时同时排除所有资源锁，保证零钥匙、零炸弹也能到达 Boss、商店和挑战房。
-
-- 钥匙补给库：进入时消耗 1 把钥匙并触发4–6 名守卫伏击。清房后 75% 概率提供 2 枚炸弹、3 金币，25% 无掉落。
-- 封墙藏室：在裂墙门口按 B 放炸弹，退开等待爆炸；爆炸波及门口后永久解锁。清除 3–5 名守卫并躲避 12 秒落物后，奖励只抽取一次：25% 无掉落、25% 为 6 金币、25% 为 2 钥匙和 1 炸弹、15% 为 2 点回血与 3 金币、10% 为随机未拥有道具（道具池耗尽时换为 6 金币）。落物有 1 秒预警，远处爆炸不会开门。
-- 接应点回收台：靠近按 E；2 钥匙换 1 炸弹、2 炸弹换 1 钥匙，各层各限 1 次；1 钥匙或 1 炸弹换 2 金币，各层各限 2 次。还可消耗 2 点生命换 3 金币，每层限 1 次，需至少 3 点生命，护盾不能代付。
-- 商店保留 3 金币购买钥匙、炸弹或回血。出售价格低于购买价格，不会产生金币套利。
-- 资源房入口提示 25% 扑空风险，战斗完成时只结算一次，空库不能通过重进刷新。所有资源房一次性出货，已拿走的奖励和开门消耗均不会因重进房间重复。地图分别用 ⚿ / ✹ 标记，入口显示钥匙锁或裂墙。
-
-### 金币服务
-
-商店除道具与消耗品外，可购买：刷新剩余道具 4 金币（每层 2 次，不刷回当前货架道具，不补回已售出的空位）、一次性护盾 5 金币、补满 Q 爆笑充能 4 金币、本层隐藏房间情报 3 金币（后三项每层各 1 次）。服务立即生效，不占道具栏；情报只标记隐藏藏室，其他未探索房间仍隐藏，入口仍需炸开。藏室未获情报时不显示门与地图图标，也可通过在相邻墙边试炸发现。金币不足、已有护盾、充能已满、隐藏藏室已发现或无法刷新时不会扣钱。服务次数随房间保存，下一章刷新。
-
-尖啸音箱小怪轮换错位六向环射、朝玩家五发扇射、旋转四向十字；每次锁定本轮方向并预警 0.5 秒，下一轮重新瞄准，环射与十字每轮循环额外旋转 30°，不再留下固定安全方向。死亡或被大爆笑击退可打断尚未发射的攻击。
-
-### 第三章与非 Boss 房难度调整
-
-套索长臂怪血量降为 180。新增双臂横扫与货物列阵，两条反向传送带贯穿战斗；攻击轮换为封路、砸地、横扫、货物、偶发环射、砸地、货物。横扫预警 0.9 秒，中央留有缝隙，玩家也可向上/下离开标记带。货物冲过三条线路中的两条，绿色通道始终安全；半血后传送带速度由 65 提至 100，货物增加反向第二波。炸弹击中伸出的手臂会清除连招及货物、收回双手 3 秒，期间本体受到 1.5 倍伤害。预警与发招期间本体停步，留出读招与反击时间。
-
-普通房、挑战房和资源战斗房里的小怪移速提高 10%，射击间隔缩短 15%，圆肚怪、拼缝娃娃和牢笼哨兵额外 2 点生命，暴走叉车额外 3 点、搬运怪额外 1 点；高速跑腿怪和支援怪保持原血量。新增敌群成员不重复高速红怪和治疗/指挥单位；初始射击等待 0.65–1.2 秒，既有技能预警保留。货箱掉落概率降为 15%，掉落种类与单次数量保持不变。
-
-
-Boss 攻击节奏：第一章普通投瓶间隔 1.8 秒、强化三连投间隔 2.3 秒；第二章招后恢复为 0.4 秒（半血 0.32 秒）；第三章双手招后留约 0.3 秒恢复，炸退后的 3 秒易伤不变；第四章更快衔接投怪和缝针，缝线仍完整结束后再换招；最终 Boss 恢复为 0.45 秒（强化 0.32 秒）。预警时长、弹速、伤害和攻击范围保持不变，货物安全通道、弹墙 240 宽通道及每次冲撞重新锁定预警均保留。
-
-手机右侧十字摇杆按住方向持续射击，滑动换向，中心或松手停止；基础射击取消自动锁敌。道具散射、弹射和跟班技能保留各自效果。
-
-移动平衡：普通战斗房圆肚怪约 138–160、缝线怪 187、追击狱卒 204，奶蛙初始 220；高速跑腿怪保持原速。鼓仔/叉车/飞扑怪保留停步预警与收招，炮台维持站桩。
-
-隐藏房探索：真藏室优先生成在多个可通行房间围出的空位，避开 Boss 与上锁资源房；清房后墙缝及墙灰提供免费线索，靠近出现观察提示。每层最多两处假线索指向紧贴 Boss 房的空格，可由地图排除；炸错只揭露实墙，线索不再刷新。3 金币情报直接标记真藏室，仍须炸墙。
-
-
-## 普通房间机关精简
-
-普通房间不再生成固定奶池、共振带、传送带、压机、电网或配套奶阀、共振器、造怪口、供电柱。此前列出的普通房间机关现已停用，保留原有 20 种章节掩体布局，更新名称和提示。货箱、岩石、固定柱、坑洞、藏宝石、爆裂桶及资源路线保留；怪物和 Boss 临时攻击区域、第三章 Boss 专属传送带不受影响。320 项回归通过，覆盖 50 组新生成地图无固定机关及 Boss 专属机关。
-
-## 时装衣橱
-
-本局通过第一层后，第二至第五层的起始房各有一个衣柜。靠近衣柜后，电脑按 E、手机点「互动」，就能预览动作并换装。原版 1.3.9 里可以穿荷叶雨衣、工厂安全员的反光背心或新春唐装，换装选择会保存在本机。时装只改变外观。
-
-每套提供 16 格站立、走路、大笑、起跳、落地、受伤动作。香企鹅采用黑发与完整企鹅兜帽；派大星采用粉色圆尖头与花短裤；章鱼哥采用青绿色大鼻子与棕色衬衫；以撒采用奶白配色、泪痕和红色 D6 装饰。其余包括科比、蔡徐坤、大卫、菲比、臭企鹅、DeepSeek 娘、五条悟、海绵宝宝、呆猫、千早爱音、丰川祥子、天苏罗、奶粉与波点比基尼。
-
-图像采用内置 image_gen 制作，文件在 dist/assets/costume-*.png；生成规格与最终提示词记录在 art/wardrobe-generation.json。裁切范围由 test/measure-costumes.mjs 测量透明间隙，原图保留不变。衣橱按可见卡片延迟加载，避免打开时同时解码全部动作图。
-
-
-## 商店库存与次数检查
-
-商店剩余道具、已售道具、付费服务次数与回收台次数按本局本层记录，不随进出或重建房间刷新。已售道具显示“本层已售出”，兑换显示剩余次数和已兑完状态；仅付费刷新剩余货架，下一层恢复限额。关闭弹窗后重新打开，旧弹窗的待确认购买失效。钥匙、炸弹和补血包仍为花金币重复购买的普通补给。
-
-新增贝利亚版奶蛙：奶粉式本体换色：黑红皮肤与紫色胸灯；头部采用贝利亚尖顶轮廓和狭长橙黄发光眼，保留奶蛙圆肚与短腿，不再叠戴头盔，16 格完整动作，衣柜全部时装中可选。
-
-
-电线伤害加强：菲比线为 min(3.2, 0.9 + 当前面板攻击×0.6)，实时成长、裸装每次 1.5；蛙跳线为 1.4 + 当前面板攻击×0.6，无固定伤害上限；已铺电线实时更新攻击和临时增伤，不消耗射击强化、不继承攻速，菲比联动再乘 1.2。每敌人结算间隔从 0.6 秒缩短为 0.4 秒、多线取最高、仅地面目标、不穿墙、当前房间常驻和两条/三条上限。phoebe-demo.html 提供真实逻辑演示、地面/追击/飞行靶及伤害计数，默认静音。
+Original game code and Android wrapper are licensed under **GPL-3.0-only** (see [LICENSE](LICENSE)). Character designs, costumes, icons, animations, screenshots, voices, music and trademarks have their own sources and licences; the code licence does not grant rights to those assets — see [dist/credits.html](dist/credits.html). Naiwa is a fan re-creation of Nailong; rights to the original character belong to the original rights holders.

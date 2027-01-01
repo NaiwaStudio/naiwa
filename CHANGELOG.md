@@ -2,6 +2,8 @@
 
 ## 1.3.13（2026-12-31）· 全量审计：Express 静态服务替换手写服务器
 
+- **GitHub Pages 正式网页与品牌化门面**：新增 `.github/workflows/pages.yml` 把 `dist/` 部署到 <https://naiwastudio.github.io/naiwa/>，取代长期滞后的旧站链接；新增 `readme/banner.webp`、`demo.gif`、`cover.webp`、`gameplay.webp`，重写 English / 简体中文 / 日本語 README；原 README 的完整数值手册移入 `docs/GUIDE.md` 并清理过时版本表述。
+
 - `server.mjs` 从手写 `node:http` 静态服务迁移到 **Express 5.3.0**（`express.static`）：补齐 HTTP Range（206，音频拖动不再依赖一次性整文件下载）、HEAD、ETag / 条件请求、完整 MIME 与目录穿越防护；保留 `Cache-Control: no-cache`、127.0.0.1:4173 与 `PORT` 覆盖，并导出 `app` / `startServer()` 供测试。
 - `server.mjs` 增加 **compression 1.8** 中间件：按 `Accept-Encoding` 对文本资源协商 gzip / br 压缩；
 - 新增 `package-lock.json` 与 `.gitignore`（`node_modules/`）；CI 升级到 `actions/checkout@v7`、`actions/setup-node@v7`，改为 `npm ci` 后跑语法检查与测试；Dependabot 新增 npm（每周，minor/patch 分组）监控 Express 及其传递依赖。
