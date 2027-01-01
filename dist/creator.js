@@ -1,4 +1,4 @@
-export const CREATOR={name:'Done',douyin:'35280680285',repository:'https://github.com/kol-mm/naiwa',image:'assets/creator-douyin.jpg'};
+export const CREATOR={name:'Done',douyin:'35280680285',repository:'https://github.com/NaiwaStudio/naiwa',image:'assets/creator-douyin.jpg'};
 
 export function creatorLinks(){
  return `<div class="creator-links" aria-label="作者与源码"><button type="button" data-creator-open>关注作者 @${CREATOR.name}</button><span aria-hidden="true">·</span><a href="${CREATOR.repository}" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a></div>`;

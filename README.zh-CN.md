@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://naiwastudio.github.io/naiwa/"><img src="https://img.shields.io/badge/立即游玩-naiwastudio.github.io%2Fnaiwa-f6c544?style=for-the-badge&logo=githubpages&logoColor=111111" alt="浏览器直接玩"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/版本-1.3.13-2f6b5b?style=for-the-badge" alt="版本 1.3.13"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/版本-1.3.14-2f6b5b?style=for-the-badge" alt="版本 1.3.14"></a>
   <a href="#检查"><img src="https://img.shields.io/badge/测试-525%20项通过-8fe28a?style=for-the-badge" alt="525 项测试通过"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/许可-GPL--3.0--only-3b82f6?style=for-the-badge" alt="GPL-3.0-only"></a>
 </p>

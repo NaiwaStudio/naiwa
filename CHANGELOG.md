@@ -1,3 +1,9 @@
+## 1.3.14（2027-01-01）· 清理旧仓库链接
+
+- **创作者名片**：`dist/creator.js` 的 GitHub 仓库链接从旧 `kol-mm/naiwa` 改为 `NaiwaStudio/naiwa`（作者 Done 与抖音号保留）。
+- **素材来源页**：`dist/credits.html` 删除指向已下线的 `original-v1.3.11` 标签的失效链接，改为指向当前仓库与 Releases；保留 `kol-mm 及贡献者` 的 GPL 版权署名。
+- **README / 手册**：三语 README 与 `docs/GUIDE.md` 版本号同步至 1.3.14。
+
 # 变更日志 · 奶蛙的结合
 
 ## 1.3.13（2026-12-31）· 全量审计：Express 静态服务替换手写服务器
