@@ -82,7 +82,7 @@
 /* Dialogs */
 .overlay{background:#0c1413b3}
 .modal{border:3px solid var(--frame-dark);border-radius:8px;background:var(--cream);color:var(--ink);box-shadow:0 0 0 2px #d8c487 inset,6px 6px 0 #0000005c}
-.modal .mini{font-size:10px;font-weight:800;letter-spacing:3px;color:#a08548}
+.modal .mini{font-size:10px;font-weight:800;letter-spacing:3px;color:#735c24}
 .modal h2,.modal .choice strong{color:var(--ink)}
 .modal h2{font-weight:900;letter-spacing:.5px}
 .modal p,.instructions{color:var(--ink-2)}

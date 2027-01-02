@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://naiwastudio.github.io/naiwa/"><img src="https://img.shields.io/badge/PLAY-naiwastudio.github.io%2Fnaiwa-f6c544?style=for-the-badge&logo=githubpages&logoColor=111111" alt="Play in browser"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.3.14-2f6b5b?style=for-the-badge" alt="Version 1.3.14"></a>
-  <a href="https://github.com/NaiwaStudio/naiwa/actions"><img src="https://img.shields.io/badge/tests-525%20passing-8fe28a?style=for-the-badge" alt="525 tests passing"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.3.15-2f6b5b?style=for-the-badge" alt="Version 1.3.15"></a>
+  <a href="https://github.com/NaiwaStudio/naiwa/actions"><img src="https://img.shields.io/badge/tests-527%20passing-8fe28a?style=for-the-badge" alt="527 tests passing"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-3b82f6?style=for-the-badge" alt="GPL-3.0-only"></a>
 </p>
 
@@ -35,10 +35,10 @@ A fan-made pixel roguelike inspired by *The Binding of Isaac*, built with plain 
 ## Why it is fun
 
 - **5 chapters, 5 bosses** — Milk Bottle Street, Laughterless Theatre, Companion Transit, Fake Naidou Factory and The Last Cage, each with its own enemies, hazards and boss mechanics; Niu Lai and Mei Shu can fight together in the finale.
-- **27 items + stacks** — piercing, splitting, poison laugh, double shot, bounce, plus 5 companions (milk mouse, dog, egg, turtle, rabbit) and costume wardrobe unlocks.
+- **73 items + stacks** — piercing, splitting, poison laugh, double shot, bounce, plus 5 companions (milk mouse, dog, egg, turtle, rabbit) and costume wardrobe unlocks.
 - **Laugh or jump** — instant **Q Big Laugh** clears space and pushes bullets away; **Space frog-jump** gives 0.23 s of i-frames + 0.12 s recovery; charge it by dealing damage.
 - **Built for every device** — three quality tiers with automatic up/down switching, `F3` layered performance HUD, keyboard / mouse / touch controls, local save & continue.
-- **Verified** — **525 automated tests** cover combat, rooms, pathfinding, chapters, bosses, items, saves, server and rendering quality tiers.
+- **Verified** — **527 automated tests** cover combat, rooms, pathfinding, chapters, bosses, items, saves, server and rendering quality tiers.
 
 ## Controls
 
@@ -57,7 +57,7 @@ Full mechanics, enemies, boss patterns, items and shop math: **[docs/GUIDE.md](d
 ```bash
 npm ci
 npm start            # node server.mjs → http://127.0.0.1:4173
-npm test             # 525 tests (battle, rooms, bosses, saves, server, …)
+npm test             # 527 tests (battle, rooms, bosses, saves, server, …)
 ```
 
 - **Static server**: Express 5 with Range / HEAD / ETag / gzip·br compression and path-traversal protection (`server.mjs`).

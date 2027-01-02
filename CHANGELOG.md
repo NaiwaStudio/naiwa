@@ -1,3 +1,11 @@
+## 1.3.15（2027-01-02）· 审计修复：文档口径、安卓版本、favicon 与无障碍
+
+- **文档口径**：三语 README 与 `docs/GUIDE.md` 的道具数量由旧口径 27 种修正为 **73 种可获得道具**（与图鉴 73 件、道具池 `drawItems` 一致；小蝌蚪挂件不在图鉴与道具池中）；测试数更新为 527。
+- **安卓清单**：`android/AndroidManifest.xml` 的 `versionName` 从滞后的 1.3.11 同步为 **1.3.15**，`versionCode` 15 → **16**。
+- **favicon 404**：`credits.html`、`phoebe-demo.html`、`privacy.html`、`soundcheck.html` 补上站点图标，消除控制台 404。
+- **无障碍**：主页面补 `h1`（视觉隐藏）、`#hearts` 增加 `role="img"`、侧栏与帮助说明可键盘聚焦；`#658153` / `#a08548` 文字提亮为通过对比度阈值的颜色；`prefers-reduced-motion` 下关闭屏幕震动。
+- **验证**：`npm test` 527 项通过；axe-core 复查主页面 / 游玩 / 帮助三状态 0 violations；桌面与手机截图复核。
+
 ## 1.3.14（2027-01-01）· 清理旧仓库链接
 
 - **创作者名片**：`dist/creator.js` 的 GitHub 仓库链接从旧 `kol-mm/naiwa` 改为 `NaiwaStudio/naiwa`（作者 Done 与抖音号保留）。

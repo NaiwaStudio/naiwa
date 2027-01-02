@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://naiwastudio.github.io/naiwa/"><img src="https://img.shields.io/badge/立即游玩-naiwastudio.github.io%2Fnaiwa-f6c544?style=for-the-badge&logo=githubpages&logoColor=111111" alt="浏览器直接玩"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/版本-1.3.14-2f6b5b?style=for-the-badge" alt="版本 1.3.14"></a>
-  <a href="https://github.com/NaiwaStudio/naiwa/actions"><img src="https://img.shields.io/badge/测试-525%20项通过-8fe28a?style=for-the-badge" alt="525 项测试通过"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/版本-1.3.15-2f6b5b?style=for-the-badge" alt="版本 1.3.15"></a>
+  <a href="https://github.com/NaiwaStudio/naiwa/actions"><img src="https://img.shields.io/badge/测试-527%20项通过-8fe28a?style=for-the-badge" alt="527 项测试通过"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/许可-GPL--3.0--only-3b82f6?style=for-the-badge" alt="GPL-3.0-only"></a>
 </p>
 
@@ -35,10 +35,10 @@
 ## 好玩在哪
 
 - **五章五 Boss**：奶瓶街、禁笑剧场、奶伴运输站、假奶豆工厂、最后的牢笼，各有专属小怪、机关与关末机制；最终战牛来与美鼠双 Boss 同场。
-- **27 种道具 + 叠加流派**：追踪、分裂、毒笑、双发、穿透、反弹，5 个奶伴跟班（奶鼠、奶狗、奶蛋、奶龟、奶兔），还有衣柜时装与贝利亚版奶蛙。
+- **73 种道具 + 叠加流派**：追踪、分裂、毒笑、双发、穿透、反弹，5 个奶伴跟班（奶鼠、奶狗、奶蛋、奶龟、奶兔），还有衣柜时装与贝利亚版奶蛙。
 - **大笑与蛙跳**：即时 **Q 大爆笑**清场并推开弹幕；**空格蛙跳** 0.23 秒无敌 + 0.12 秒收招；靠实际伤害给爆笑充能。
 - **全设备手感**：高画质 / 均衡 / 省电三档自动升降，`F3` 分层性能面板，键盘、鼠标、触屏双摇杆，本机存档与继续游戏。
-- **认真测试**：**525 项自动测试**覆盖战斗、房间连通、寻路、章节机关、Boss、道具、存档、服务器与渲染档位。
+- **认真测试**：**527 项自动测试**覆盖战斗、房间连通、寻路、章节机关、Boss、道具、存档、服务器与渲染档位。
 
 ## 操作
 
@@ -57,7 +57,7 @@
 ```bash
 npm ci
 npm start            # node server.mjs → http://127.0.0.1:4173
-npm test             # 525 项测试
+npm test             # 527 项测试
 ```
 
 - **静态服务**：Express 5，支持 Range / HEAD / ETag、gzip·br 压缩与目录穿越防护（`server.mjs`）。

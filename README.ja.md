@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://naiwastudio.github.io/naiwa/"><img src="https://img.shields.io/badge/PLAY-naiwastudio.github.io%2Fnaiwa-f6c544?style=for-the-badge&logo=githubpages&logoColor=111111" alt="ブラウザで遊ぶ"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.3.14-2f6b5b?style=for-the-badge" alt="バージョン 1.3.14"></a>
-  <a href="https://github.com/NaiwaStudio/naiwa/actions"><img src="https://img.shields.io/badge/tests-525%20passing-8fe28a?style=for-the-badge" alt="525 テスト通過"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.3.15-2f6b5b?style=for-the-badge" alt="バージョン 1.3.15"></a>
+  <a href="https://github.com/NaiwaStudio/naiwa/actions"><img src="https://img.shields.io/badge/tests-527%20passing-8fe28a?style=for-the-badge" alt="527 テスト通過"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-3b82f6?style=for-the-badge" alt="GPL-3.0-only"></a>
 </p>
 
@@ -35,10 +35,10 @@
 ## 面白いところ
 
 - **5 章・5 ボス** — ミルクボトル街、禁笑劇場、ナイワ仲間運輸所、偽ナイドウ工場、最後の鳥かご。各章に専用の敵・仕掛け・ボス機制があり、最終戦ではニウライとメイシュのダブルボスと戦います。
-- **27 種のアイテム＋重ね掛け** — 追尾、分裂、毒笑い、二連射、貫通、反射。5 人の仲間（ネズミ、イヌ、タマゴ、カメ、ウサギ）や衣装クローゼットも。
+- **73 種のアイテム＋重ね掛け** — 追尾、分裂、毒笑い、二連射、貫通、反射。5 人の仲間（ネズミ、イヌ、タマゴ、カメ、ウサギ）や衣装クローゼットも。
 - **大笑いか、蛙跳びか** — **Q 大笑い**で即座に周囲を吹き飛ばし弾幕を押し返す。**Space フロッグジャンプ**は 0.23 秒無敵＋0.12 秒の硬直。与ダメージで大笑いがチャージされます。
 - **あらゆる端末に最適化** — 高画質 / バランス / 省電力の 3 段階を自動で上下、`F3` でレイヤー別パフォーマンス HUD、キーボード・マウス・タッチ両対応、ローカルセーブ。
-- **しっかり検証** — **525 件の自動テスト**が戦闘、部屋、経路探索、章の仕掛け、ボス、アイテム、セーブ、サーバー、描画品質をカバー。
+- **しっかり検証** — **527 件の自動テスト**が戦闘、部屋、経路探索、章の仕掛け、ボス、アイテム、セーブ、サーバー、描画品質をカバー。
 
 ## 操作
 
@@ -57,7 +57,7 @@
 ```bash
 npm ci
 npm start            # node server.mjs → http://127.0.0.1:4173
-npm test             # 525 テスト
+npm test             # 527 テスト
 ```
 
 - **静的サーバー**：Express 5。Range / HEAD / ETag、gzip・br 圧縮、ディレクトリトラバーサル対策つき（`server.mjs`）。
